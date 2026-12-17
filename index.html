@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 3D</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #000; overflow: hidden; font-family: 'Segoe UI', sans-serif; user-select: none; }
+#terminal {
+    position: fixed; inset: 0; background: #000; color: #fff;
+    font-family: 'Consolas', monospace; font-size: 19px; padding: 60px 10%;
+    z-index: 50; display: flex; flex-direction: column; justify-content: center; transition: opacity 1.2s ease;
+}
+.term-line { margin-bottom: 14px; min-height: 26px; }
+.cursor { display: inline-block; width: 10px; height: 20px; background: #fff; animation: blink 0.7s infinite; vertical-align: middle; }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+#cardModal {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: none;
+    justify-content: center; align-items: center; z-index: 40; backdrop-filter: blur(5px);
+}
+.bday-card {
+    background: linear-gradient(135deg, #fff5f8, #ffe3ec); width: 340px; padding: 30px 25px;
+    border-radius: 16px; text-align: center; color: #333; box-shadow: 0 20px 50px rgba(255,20,147,0.5);
+    border: 3px solid #ff85b3; transform: scale(0.8); transition: transform 0.3s ease;
+}
+.bday-card.show { transform: scale(1); }
+.bday-card h2 { color: #e60073; font-size: 24px; margin-bottom: 10px; }
+.bday-card .bear { font-size: 55px; margin: 10px 0; }
+.bday-card p { font-size: 13px; line-height: 1.6; color: #555; margin-bottom: 18px; }
+.close-btn { background: #ff1493; color: #fff; border: none; padding: 8px 22px; border-radius: 20px; font-size: 13px; cursor: pointer; font-weight: 600; }
+#hint {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); color: #fff;
+    background: rgba(0,0,0,0.65); padding: 8px 22px; border-radius: 20px; font-size: 12px;
+    letter-spacing: 1px; z-index: 30; opacity: 0; transition: opacity 1s ease; pointer-events: none;
+    border: 1px solid rgba(255,255,255,0.25); white-space: nowrap;
+}
+</style>
+</head>
+<body>
+<div id="terminal"><div id="termContent"></div></div>
+<div id="cardModal">
+    <div class="bday-card" id="bdayCardBox">
+        <h2>HAPPY BIRTHDAY</h2>
+        <div class="bear">🧸🎂</div>
+        <p id="cardMessage"></p>
+        <button class="close-btn" id="closeBtn">Close Card</button>
+    </div>
+</div>
+<div id="hint">PRESS SPACE TO BLOW CANDLES • CLICK CARD TO READ • DRAG TO ROTATE 360°</div>
+<input type="file" id="picUpload" accept="image/*" style="display:none">
+<script>
+function loadScript(src, cb) {
+    const s = document.createElement('script');
+    s.src = src;
+    s.onload = cb;
+    document.body.appendChild(s);
+}
+const base = 'https://' + 'cdn.jsdelivr.net' + '/npm/three@0.128.0';
+loadScript(base + '/build/three.min.js', () => {
+    loadScript(base + '/examples/js/controls/OrbitControls.js', () => {
+        loadScript('scene.js');
+    });
+});
+</script>
+</body>
+</html>
